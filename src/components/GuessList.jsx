@@ -14,17 +14,27 @@ function Arrow({ direction }) {
     return <Icon size={14} className="ml-0.5 shrink-0" aria-label={direction === 'up' ? 'answer is newer' : 'answer is older'} />
 }
 
-function GuessList({ guesses, answer, mode }) {
+// beside: the list sits next to the photo on wide screens (frame.sideBySide), so it keeps its place there before the first guess
+function GuessList({ guesses, answer, mode, beside = false }) {
     const variant = useVariant()
-    if (guesses.length === 0) return null
-
     const grid = `grid gap-1 ${variant.columnsClass}`
     const { columns, arrowColumn } = variant
 
+    if (guesses.length === 0) {
+        if (!beside) return null
+        return (
+            <section className="hidden lg:mt-6 lg:block">
+                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 text-center text-sm text-zinc-500">
+                    Your guesses will appear here
+                </div>
+            </section>
+        )
+    }
+
     return (
-        <section className="mt-8">
+        <section className={beside ? 'mt-8 lg:mt-6' : 'mt-8'}>
             <h2 className="mb-2 text-center text-sm text-zinc-500 hidden">Previous Guesses</h2>
-            <div className={`${grid} mb-1 px-px text-[10px] uppercase tracking-wider text-zinc-500`} aria-hidden="true">
+            <div className={`guess-head ${grid} mb-1 px-px text-[10px] uppercase tracking-wider text-zinc-500`} aria-hidden="true">
                 {columns.map(({ key, label }) => <span key={key} className="px-2">{label}</span>)}
             </div>
             <ol className="space-y-1">
@@ -38,7 +48,7 @@ function GuessList({ guesses, answer, mode }) {
                                     {guess[key].map((value, i) => (
                                         <span
                                             key={value}
-                                            className={`flex flex-1 min-w-0 items-center first:rounded-l last:rounded-r px-2 py-1.5 text-sm leading-tight break-words transition-colors ${CELL_COLORS[results[key][i]]}`}
+                                            className={`guess-cell flex flex-1 min-w-0 items-center first:rounded-l-sm last:rounded-r-sm px-2 py-1.5 text-sm leading-tight break-words transition-colors ${CELL_COLORS[results[key][i]]}`}
                                         >
                                             {value}
                                         </span>
@@ -48,7 +58,7 @@ function GuessList({ guesses, answer, mode }) {
                                 <span
                                     key={key}
                                     title={label}
-                                    className={`flex justify-between min-h-10 min-w-0 items-center rounded px-2 py-1.5 text-sm leading-tight break-words transition-colors ${CELL_COLORS[results[key]]}`}
+                                    className={`guess-cell flex justify-between min-h-10 min-w-0 items-center rounded-sm px-2 py-1.5 text-sm leading-tight break-words transition-colors ${CELL_COLORS[results[key]]}`}
                                 >
                                     {guess[key]}
                                     {key === arrowColumn && results[key] === 'close' && <Arrow direction={direction(guess, answer, key)} />}

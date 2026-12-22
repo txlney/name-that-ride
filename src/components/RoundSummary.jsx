@@ -1,6 +1,7 @@
 import { IoShuffle, IoTrophyOutline } from 'react-icons/io5'
 import Countdown from './Countdown'
 import ShareButton from './ShareButton'
+import Shine from './Shine'
 import { scoreColor } from '../game/scoring'
 import { shareText } from '../game/share'
 import { useVariant } from '../game/variant'
@@ -25,16 +26,18 @@ function RoundSummary({ round, onShowResult, onNext, onNewDay }) {
                 </div>
             </div>
             <div className="flex shrink-0 gap-2">
-                <button onClick={onShowResult} aria-label="Show result" className="cursor-pointer rounded-lg bg-zinc-800 px-3 py-2 text-white transition hover:bg-zinc-700">
-                    <IoTrophyOutline size={18} />
+                <button onClick={onShowResult} aria-label="Show result" className="group relative cursor-pointer overflow-hidden rounded-lg btn-secondary px-3 py-2 transition duration-200 hover:scale-105">
+                    <Shine />
+                    <IoTrophyOutline size={18} className="relative" />
                 </button>
-                <ShareButton text={shareText(round, variant)} className="bg-zinc-800 px-4 py-2 text-white hover:bg-zinc-700" />
+                <ShareButton text={shareText(round, variant)} className="btn-secondary px-4 py-2 hover:scale-105" />
                 {round.kind === 'free' && (
                     <button
                         onClick={onNext}
-                        className="flex cursor-pointer items-center gap-2 rounded-lg bg-blue-400 px-4 py-2 font-semibold text-blue-950 transition hover:bg-blue-300"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg btn-primary px-4 py-2 font-semibold transition duration-200 hover:scale-105"
                     >
-                        <IoShuffle size={18} /> Next {variant.noun}
+                        <Shine />
+                        <span className="relative flex items-center gap-2"><IoShuffle size={18} /> Next {variant.noun}</span>
                     </button>
                 )}
             </div>

@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { FaPlay } from 'react-icons/fa'
 import { GRID_SIZE } from '../game/constants'
 import { useVariant } from '../game/variant'
+import Shine from './Shine'
 
 function PhotoReveal({ answer, tileOrder, revealedCount, status, imageReady, onImageLoad, onStart, caption }) {
     const { noun, frame } = useVariant()
@@ -16,7 +17,7 @@ function PhotoReveal({ answer, tileOrder, revealedCount, status, imageReady, onI
     const finished = status === 'won' || status === 'lost'
 
     return (
-        <div className={`relative w-full overflow-hidden rounded-t-2xl ${frame.aspect} ${frame.backdrop}`}>
+        <div className={`relative w-full overflow-hidden ${frame.aspect} ${frame.backdrop}`}>
             <img
                 src={answer.image}
                 alt={finished ? answer.label : `Hidden ${noun}`}
@@ -41,18 +42,19 @@ function PhotoReveal({ answer, tileOrder, revealedCount, status, imageReady, onI
             </div>
 
             {status === 'ready' && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[radial-gradient(ellipse_at_center,rgba(96,165,250,0.12),transparent_65%)] px-4 text-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-4 text-center">
                     <div>
-                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300/80">{caption}</div>
+                        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-300/80">{caption}</div>
                         <div className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Guess the hidden {noun}</div>
                     </div>
                     <button
                         onClick={onStart}
                         disabled={!imageReady}
-                        className="flex cursor-pointer items-center gap-3 rounded-full bg-blue-400 px-7 py-3 font-semibold text-blue-950 shadow-lg shadow-blue-500/25 transition enabled:hover:-translate-y-px enabled:hover:bg-blue-300 disabled:cursor-wait disabled:opacity-50"
+                        className="group relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-sm btn-primary px-7 py-3 font-semibold transition duration-200 enabled:hover:scale-105 disabled:cursor-wait disabled:opacity-50"
                     >
-                        <FaPlay size={14} />
-                        {imageReady ? 'Start' : 'Loading…'}
+                        <Shine />
+                        <FaPlay size={14} className="relative" />
+                        <span className="relative">{imageReady ? 'Start' : 'Loading…'}</span>
                     </button>
                 </div>
             )}

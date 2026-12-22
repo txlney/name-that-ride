@@ -85,15 +85,17 @@ function App({ variant }) {
         { value: 'free', label: <><IoInfinite size={17} /> Free play</> },
     ]
 
+    const sideBySide = variant.frame.sideBySide
+
     const points = finished ? round.score : photoPoints(round.elapsed) + guessPoints(guesses.length + 1)
 
     return (
         <VariantContext.Provider value={variant}>
-            <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,#1c2433_0%,#111111_55%)]">
-                <main className="mx-auto w-full max-w-3xl px-4 pb-20">
+            <div data-theme={variant.theme} className="min-h-screen bg-[radial-gradient(ellipse_at_top,#161616_0%,#111111_55%)]">
+                <main className={`mx-auto w-full max-w-3xl px-4 pb-20 ${sideBySide ? 'lg:max-w-5xl xl:max-w-6xl' : ''}`}>
                     <Header gameId={variant.id} onHelp={() => setModal('help')} onStats={() => setModal('stats')} />
 
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className={`mb-5 flex flex-wrap items-center justify-between gap-3 ${sideBySide ? 'lg:mb-8' : ''}`}>
                         <div className="flex flex-wrap items-center gap-2">
                             <SegmentedControl label="Game type" options={viewOptions} value={game.view} onChange={game.switchView} />
                             {game.view === 'free' && (
@@ -108,51 +110,58 @@ function App({ variant }) {
                         />
                     </div>
 
-                    <section className={`rounded-2xl shadow-2xl shadow-black/50 ring-1 ring-white/10 ${variant.frame.width}`}>
-                        <PhotoReveal
-                            // remount per round so tiles start opaque instead of fading back in over the new photo
-                            key={round.key}
-                            answer={answer}
-                            tileOrder={round.tileOrder}
-                            revealedCount={game.revealedCount}
-                            status={status}
-                            imageReady={imageReady}
-                            onImageLoad={setLoadedImage}
-                            onStart={game.toggle}
-                            caption={round.kind === 'daily' ? `Daily #${round.day}` : pool?.caption ? `Free play · ${pool.caption}` : 'Free play'}
-                        />
-                        <TimerBar remaining={1 - round.elapsed / ROUND_MS} />
-                        <GuessPips
-                            guesses={guesses}
-                            answer={answer}
-                            mode={round.mode}
-                            running={status === 'running'}
-                            canToggle={canToggle}
-                            onToggle={game.toggle}
-                            points={points}
-                            pointsLabel={finished ? 'score' : 'pts now'}
-                        />
-                    </section>
+                    <div className={sideBySide ? 'lg:grid lg:grid-cols-[32rem_minmax(0,1fr)] xl:grid-cols-[36rem_minmax(0,1fr)] lg:items-start lg:gap-8' : ''}>
+                        {/* Double border: an outer line, a sunken gap, then a thicker inner border, so the frame sits into the page */}
+                        <section className={`rounded-2xl border border-zinc-800 bg-black/50 p-1.5 shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] ${variant.frame.width}`}>
+                            <div className="overflow-hidden rounded-sm border-[2px] border-zinc-700">
+                                <PhotoReveal
+                                    // remount per round so tiles start opaque instead of fading back in over the new photo
+                                    key={round.key}
+                                    answer={answer}
+                                    tileOrder={round.tileOrder}
+                                    revealedCount={game.revealedCount}
+                                    status={status}
+                                    imageReady={imageReady}
+                                    onImageLoad={setLoadedImage}
+                                    onStart={game.toggle}
+                                    caption={round.kind === 'daily' ? `Daily #${round.day}` : pool?.caption ? `Free play · ${pool.caption}` : 'Free play'}
+                                />
+                                <TimerBar remaining={1 - round.elapsed / ROUND_MS} />
+                                <GuessPips
+                                    guesses={guesses}
+                                    answer={answer}
+                                    mode={round.mode}
+                                    running={status === 'running'}
+                                    canToggle={canToggle}
+                                    onToggle={game.toggle}
+                                    points={points}
+                                    pointsLabel={finished ? 'score' : 'pts now'}
+                                />
+                            </div>
+                        </section>
 
-                    {status === 'running' && (
-                        <p className="mt-4 text-center text-sm text-zinc-500">
-                            Pause to make a guess{' '}
-                            <kbd className="ml-1 rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-300">Space</kbd>
-                        </p>
-                    )}
-                    {status === 'paused' && (
-                        <GuessSearch items={searchItems} guessedIds={guessedIds} onGuess={game.guess} onGiveUp={game.giveUp} />
-                    )}
-                    {finished && (
-                        <RoundSummary
-                            round={round}
-                            onShowResult={() => setModal('result')}
-                            onNext={nextFreeRound}
-                            onNewDay={refreshDaily}
-                        />
-                    )}
-
-                    <GuessList guesses={guesses} answer={answer} mode={round.mode} />
+                        {/* Beside the artwork on wide screens, so the search box stays in view */}
+                        <div className={sideBySide ? 'lg:*:first:mt-0' : ''}>
+                            {status === 'running' && (
+                                <p className="mt-4 text-center text-sm text-zinc-500">
+                                    Pause to make a guess{' '}
+                                    <kbd className="ml-1 rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-300">Space</kbd>
+                                </p>
+                            )}
+                            {status === 'paused' && (
+                                <GuessSearch items={searchItems} guessedIds={guessedIds} onGuess={game.guess} onGiveUp={game.giveUp} />
+                            )}
+                            {finished && (
+                                <RoundSummary
+                                    round={round}
+                                    onShowResult={() => setModal('result')}
+                                    onNext={nextFreeRound}
+                                    onNewDay={refreshDaily}
+                                />
+                            )}
+                            <GuessList guesses={guesses} answer={answer} mode={round.mode} beside={sideBySide} />
+                        </div>
+                    </div>
                 </main>
 
                 {game.lastFinished?.won && (

@@ -48,7 +48,7 @@ function CarCard({ car, badge, hideYear = false, result = null, revealFrom }) {
             />
             {!loaded && <div className="absolute inset-0 animate-pulse bg-zinc-900" aria-hidden />}
 
-            <span className="absolute top-2.5 left-2.5 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-zinc-200 uppercase backdrop-blur-sm">
+            <span className="absolute top-2.5 left-2.5 rounded-sm bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-zinc-200 uppercase backdrop-blur-sm">
                 {badge}
             </span>
 

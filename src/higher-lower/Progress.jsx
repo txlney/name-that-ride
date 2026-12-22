@@ -15,7 +15,7 @@ function Progress({ run, best }) {
                         const guess = run.guesses[i]
                         const current = i === run.guesses.length && run.phase === 'guessing'
                         const color = guess ? (guess.correct ? 'bg-emerald-500' : 'bg-red-500') : current ? 'bg-zinc-500' : 'bg-zinc-800'
-                        return <div key={i} className={`h-2.5 flex-1 rounded-full transition-colors duration-300 ${color}`} />
+                        return <div key={i} className={`h-2.5 flex-1 rounded-sm transition-colors duration-300 ${color}`} />
                     })}
                 </div>
                 <span className="w-12 text-right font-bold tabular-nums">

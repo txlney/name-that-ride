@@ -58,8 +58,10 @@ const pokemonVariant = {
         aspect: 'aspect-square',
         image: 'object-contain p-[8%]',
         backdrop: 'bg-[radial-gradient(circle,#4b5a73_0%,#253044_70%)]',
-        width: 'mx-auto max-w-md',
+        width: 'mx-auto max-w-md lg:mx-0 lg:max-w-none',
         modalWidth: 'mx-auto max-w-xs',
+        // On wide screens the guess list sits beside the artwork instead of below it
+        sideBySide: true,
     },
 
     help: {

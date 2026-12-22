@@ -3,6 +3,7 @@ import { IoArrowDown, IoArrowUp, IoCalendarOutline, IoInfinite } from 'react-ico
 import Confetti from '../components/Confetti'
 import Header from '../components/Header'
 import SegmentedControl from '../components/SegmentedControl'
+import Shine from '../components/Shine'
 import { load, save } from '../game/storage'
 import CarCard from './CarCard'
 import HelpModal from './HelpModal'
@@ -63,7 +64,7 @@ function HigherLower() {
     const result = lastGuess ? (lastGuess.correct ? 'correct' : 'wrong') : null
 
     return (
-        <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,#1c2433_0%,#111111_55%)]">
+        <div data-theme="cars" className="min-h-screen bg-[radial-gradient(ellipse_at_top,#161616_0%,#111111_55%)]">
             {/* Wider on desktop, where the guess buttons sit between the two cars */}
             <main className="mx-auto w-full max-w-3xl px-4 pb-20 lg:max-w-6xl">
                 <Header gameId="higher-lower" onHelp={() => setModal('help')} onStats={() => setModal('stats')} />
@@ -75,14 +76,14 @@ function HigherLower() {
                     )}
                 </div>
 
-                <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-blue-300/80 uppercase sm:mb-3">{caption}</div>
+                <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-accent-300/80 uppercase sm:mb-3">{caption}</div>
 
                 <section className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[1fr_9rem_1fr] lg:items-center lg:gap-5" aria-label="Cars">
                     {[
                         <CarCard key={reference.id} car={reference} badge="Year to beat" />,
                         <div key="guess" className="hidden flex-col gap-3 lg:flex">
                             {over ? (
-                                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-zinc-900 text-sm font-extrabold tracking-wider text-zinc-500 ring-1 ring-white/10">
+                                <span className="mx-auto grid h-14 w-14 place-items-center rounded-sm bg-zinc-900 text-sm font-extrabold tracking-wider text-zinc-500 ring-1 ring-white/10">
                                     VS
                                 </span>
                             ) : (
@@ -166,11 +167,10 @@ function GuessButton({ direction, stacked = false, disabled, onGuess }) {
         <button
             onClick={() => onGuess(direction)}
             disabled={disabled}
-            className={`flex items-center justify-center bg-zinc-800 font-semibold text-white ring-1 ring-white/5 transition enabled:cursor-pointer enabled:hover:bg-blue-400 enabled:hover:text-blue-950 disabled:opacity-40 ${layout} ${
-                stacked ? '' : 'enabled:hover:-translate-y-px'
-            }`}
+            className={`group relative flex items-center justify-center overflow-hidden btn-secondary btn-hover-accent font-semibold transition duration-200 enabled:cursor-pointer enabled:hover:scale-105 disabled:opacity-40 ${layout}`}
         >
-            <Icon size={stacked ? 32 : 18} /> {label}
+            <Shine />
+            <span className={`relative flex items-center ${stacked ? 'flex-col gap-2' : 'gap-2'}`}><Icon size={stacked ? 32 : 18} /> {label}</span>
         </button>
     )
 }

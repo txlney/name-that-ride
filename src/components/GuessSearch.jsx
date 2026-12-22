@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useVariant } from '../game/variant'
+import Shine from './Shine'
 
 function GuessSearch({ items, guessedIds, onGuess, onGiveUp }) {
     const { searchPlaceholder, nounPlural } = useVariant()
@@ -72,14 +73,15 @@ function GuessSearch({ items, guessedIds, onGuess, onGiveUp }) {
                     }}
                     onKeyDown={handleKeyDown}
                     onBlur={() => setOpen(false)}
-                    className="h-10 min-w-0 flex-1 rounded border-2 border-transparent bg-white px-3 text-zinc-900 focus:border-blue-300 focus:outline-none"
+                    className="h-10 min-w-0 flex-1 rounded-sm border-2 border-transparent bg-white px-3 text-zinc-900 focus:border-accent-300 focus:outline-none"
                 />
                 <button
                     onClick={submit}
                     disabled={!selected}
-                    className="h-10 rounded bg-blue-400 px-4 font-medium text-blue-950 transition enabled:cursor-pointer enabled:hover:-translate-y-px enabled:hover:bg-blue-300 disabled:opacity-50"
+                    className="group relative h-10 overflow-hidden rounded-sm btn-primary px-4 font-medium transition duration-200 enabled:cursor-pointer enabled:hover:scale-105 disabled:opacity-50"
                 >
-                    Guess
+                    <Shine />
+                    <span className="relative">Guess</span>
                 </button>
 
                 {showList && (
@@ -87,7 +89,7 @@ function GuessSearch({ items, guessedIds, onGuess, onGiveUp }) {
                         id={listId}
                         ref={listRef}
                         role="listbox"
-                        className="absolute top-full z-10 mt-1 max-h-60 w-full overflow-y-auto rounded bg-white text-zinc-900 shadow-lg"
+                        className="absolute top-full z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-sm bg-white text-zinc-900 shadow-lg"
                     >
                         {matches.length === 0 && <li className="px-3 py-2 text-zinc-500">No matching {nounPlural}</li>}
                         {matches.map((item, i) => (
@@ -99,7 +101,7 @@ function GuessSearch({ items, guessedIds, onGuess, onGiveUp }) {
                                 // mousedown fires before the input's blur closes the list
                                 onMouseDown={e => { e.preventDefault(); choose(item) }}
                                 onMouseEnter={() => setActive(i)}
-                                className={`cursor-pointer px-3 py-1.5 ${i === active ? 'bg-blue-100' : ''}`}
+                                className={`cursor-pointer px-3 py-1.5 ${i === active ? 'bg-accent-100' : ''}`}
                             >
                                 {item.label}
                             </li>
@@ -111,9 +113,10 @@ function GuessSearch({ items, guessedIds, onGuess, onGiveUp }) {
             <div className="mt-3 flex justify-center">
                 <button
                     onClick={onGiveUp}
-                    className="cursor-pointer rounded border-2 border-red-500 px-3 py-1 text-sm text-red-500 transition hover:-translate-y-px hover:bg-red-500 hover:text-white"
+                    className="group relative cursor-pointer overflow-hidden rounded-sm btn-danger px-3 py-1 text-sm transition duration-200 hover:scale-105"
                 >
-                    Give Up
+                    <Shine />
+                    <span className="relative">Give Up</span>
                 </button>
             </div>
         </div>

@@ -20,10 +20,10 @@ function Modal({ title, onClose, children }) {
                 aria-modal="true"
                 aria-labelledby={titleId}
                 onClick={e => e.stopPropagation()}
-                className="animate-fade-in max-h-full w-full max-w-xl overflow-y-auto rounded-2xl border border-white/10 bg-zinc-900 p-5 shadow-2xl sm:p-6"
+                className="modal-panel animate-fade-in max-h-full w-full max-w-xl overflow-y-auto rounded-2xl p-5 sm:p-6"
             >
                 <div className="flex items-start justify-between gap-4">
-                    <h2 id={titleId} className="text-xl font-bold tracking-tight">{title}</h2>
+                    <h2 id={titleId} className="modal-title text-xl font-bold tracking-tight">{title}</h2>
                     <button onClick={onClose} aria-label="Close" autoFocus className="-m-1 cursor-pointer rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
                         <IoClose size={20} />
                     </button>

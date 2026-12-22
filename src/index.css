@@ -2,6 +2,22 @@
 
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Sharp corners everywhere: every rounded-* size maps onto this small scale, so tweak the look here */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
+
+  /* The highlight colour (bg-accent-400, text-accent-300...). Blue by default; a theme can swap it, see below */
+  --color-accent-100: var(--color-blue-100);
+  --color-accent-300: var(--color-blue-300);
+  --color-accent-400: var(--color-blue-400);
+  --color-accent-500: var(--color-blue-500);
+  --color-accent-950: var(--color-blue-950);
   --animate-fade-in: fade-in 0.2s ease;
   --animate-confetti: confetti-fall 2.5s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
 
@@ -36,5 +52,254 @@
     background-color: #111111;
     color: white;
     -webkit-font-smoothing: antialiased;
+  }
+}
+
+/*
+  Button skins. Components say what a button is (btn-primary, btn-secondary, btn-danger) and the page's theme
+  decides how it looks: the default below, or a themed one further down (data-theme on the page's root element).
+  Defaults sit in :where() so they carry no weight and any theme overrides them.
+  btn-hover-accent: a quiet button that lights up as the primary one on hover (play/pause, Older/Newer).
+*/
+@layer components {
+  :where(.btn-primary) {
+    background-color: var(--color-accent-400);
+    color: var(--color-accent-950);
+  }
+  :where(.btn-primary:hover:not(:disabled)) {
+    background-color: var(--color-accent-300);
+  }
+
+  :where(.btn-secondary) {
+    background-color: var(--color-zinc-800);
+    color: white;
+  }
+  :where(.btn-secondary:hover:not(:disabled)) {
+    background-color: var(--color-zinc-700);
+  }
+  :where(.btn-secondary.btn-hover-accent:hover:not(:disabled)) {
+    background-color: var(--color-accent-400);
+    color: var(--color-accent-950);
+  }
+
+  :where(.btn-danger) {
+    border: 2px solid var(--color-red-500);
+    color: var(--color-red-500);
+  }
+  :where(.btn-danger:hover:not(:disabled)) {
+    background-color: var(--color-red-500);
+    color: white;
+  }
+
+  /* The game's icon badge in the header and game menu */
+  :where(.logo-tile) {
+    background-image: linear-gradient(to bottom right, var(--color-accent-300), var(--color-accent-500));
+    color: var(--color-accent-950);
+    box-shadow: 0 10px 15px -3px color-mix(in oklab, var(--color-accent-500) 20%, transparent);
+  }
+
+  /* Toggles: the groove (seg-track) and the block that slides along it (seg-block, coloured by the option) */
+  :where(.seg-track) {
+    background-color: var(--color-zinc-900);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
+  }
+
+  /* Modals: the panel behind every dialog */
+  :where(.modal-panel) {
+    background-color: var(--color-zinc-900);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  }
+
+  /* ---- Cars: polished chrome, gunmetal and candy red, like trim, wheels and paint ---- */
+
+  [data-theme='cars'] {
+    /* Racing orange in place of blue */
+    --color-accent-100: var(--color-orange-100);
+    --color-accent-300: var(--color-orange-300);
+    --color-accent-400: var(--color-orange-500);
+    --color-accent-500: var(--color-orange-600);
+    --color-accent-950: var(--color-orange-950);
+
+    /* Fine vertical lines laid over each finish, like brushed metal */
+    --brushed: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px);
+    --chrome: linear-gradient(180deg, #fafafa 0%, #e4e4e7 30%, #a1a1aa 50%, #d4d4d8 72%, #f4f4f5 100%);
+    --gunmetal: linear-gradient(180deg, #52525b 0%, #3f3f46 45%, #27272a 55%, #3f3f46 100%);
+    --candy: linear-gradient(180deg, #fca5a5 0%, #ef4444 35%, #b91c1c 55%, #dc2626 100%);
+  }
+
+  [data-theme='cars'] :is(.btn-primary, .btn-secondary.btn-hover-accent:hover:not(:disabled)) {
+    background: var(--brushed), var(--chrome);
+    color: var(--color-zinc-900);
+    text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+    border: 1px solid var(--color-zinc-950);
+    /* A bright top lip and a darker bottom edge make it read as a bevelled metal plate */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -2px 0 rgb(0 0 0 / 0.2),
+      var(--trim, 0 0 0 1px var(--color-zinc-600));
+  }
+
+  [data-theme='cars'] .btn-secondary {
+    background: var(--brushed), var(--gunmetal);
+    color: var(--color-zinc-100);
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6);
+    border: 1px solid var(--color-zinc-950);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 -1px 0 rgb(0 0 0 / 0.4),
+      var(--trim, 0 0 0 1px var(--color-zinc-700));
+  }
+
+  /* btn-flush: a button built into something else (play/pause in the frame), so no outer trim line spilling over its neighbours */
+  [data-theme='cars'] .btn-flush {
+    --trim: 0 0 #0000;
+  }
+
+  [data-theme='cars'] .btn-danger {
+    color: var(--color-red-400);
+    border: 1px solid var(--color-red-500);
+    background: var(--brushed), linear-gradient(180deg, rgb(127 29 29 / 0.5), rgb(69 10 10 / 0.5));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  }
+  [data-theme='cars'] .btn-danger:hover:not(:disabled) {
+    background: var(--brushed), var(--candy);
+    color: white;
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -2px 0 rgb(0 0 0 / 0.25);
+  }
+
+  /* Gradients can't fade from one to another, so the hover brightens the finish instead */
+  [data-theme='cars'] :is(.btn-primary, .btn-secondary):hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  /* A strip of chequered flag across the top of the page */
+  [data-theme='cars']::before {
+    content: '';
+    display: block;
+    height: 10px;
+    background: repeating-conic-gradient(var(--color-zinc-300) 0 25%, var(--color-zinc-950) 0 50%) 0 0 / 10px 10px;
+    opacity: 0.25;
+  }
+
+  /* Badge: a chrome plate with the icon stamped in */
+  [data-theme='cars'] .logo-tile {
+    background: var(--brushed), var(--chrome);
+    color: var(--color-zinc-900);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.95),
+      inset 0 -2px 0 rgb(0 0 0 / 0.2),
+      0 0 0 1px var(--color-zinc-950),
+      0 0 0 2px var(--color-zinc-600);
+  }
+
+  /* Title: slanted and in capitals, like a racing livery */
+  [data-theme='cars'] .game-title {
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  /* Toggle groove: sunk into the page, like a gear gate */
+  [data-theme='cars'] .seg-track {
+    background-color: var(--color-zinc-950);
+    box-shadow:
+      inset 0 2px 4px rgb(0 0 0 / 0.8),
+      0 0 0 1px var(--color-zinc-800),
+      0 1px 0 1px rgb(255 255 255 / 0.04);
+  }
+
+  /* The sliding block: glossy metallic paint over whatever colour the option gives it */
+  [data-theme='cars'] .seg-block {
+    background-image:
+      var(--brushed),
+      linear-gradient(180deg, rgb(255 255 255 / 0.45) 0%, rgb(255 255 255 / 0.12) 45%, rgb(0 0 0 / 0.18) 55%, rgb(0 0 0 / 0.04) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(0 0 0 / 0.3),
+      0 1px 3px rgb(0 0 0 / 0.7);
+  }
+
+  /* Guess list: each cell a painted metal tile, its colour still saying how close the guess was */
+  [data-theme='cars'] .guess-cell {
+    background-image:
+      var(--brushed),
+      linear-gradient(180deg, rgb(255 255 255 / 0.28) 0%, rgb(255 255 255 / 0.06) 45%, rgb(0 0 0 / 0.14) 55%, rgb(0 0 0 / 0.04) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      inset 0 -1px 0 rgb(0 0 0 / 0.35),
+      0 1px 2px rgb(0 0 0 / 0.6);
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
+  }
+  [data-theme='cars'] .guess-head {
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  /* Modals: a brushed gunmetal panel trimmed in chrome-grey, with a livery-style title */
+  [data-theme='cars'] .modal-panel {
+    background: var(--brushed), linear-gradient(180deg, var(--color-zinc-800) 0%, var(--color-zinc-900) 120px, var(--color-zinc-900) 100%);
+    border: 1px solid var(--color-zinc-950);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 0 0 1px var(--color-zinc-700),
+      0 25px 50px -12px rgb(0 0 0 / 0.8);
+  }
+  [data-theme='cars'] .modal-title {
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  /* Result photo: a second, outer frame line like the play area's double border */
+  [data-theme='cars'] .result-photo {
+    outline: 1px solid var(--color-zinc-600);
+    outline-offset: 5px;
+  }
+
+  /* Score: an instrument readout, glowing in its own colour */
+  [data-theme='cars'] .score-readout {
+    font-style: italic;
+    font-weight: 900;
+    text-shadow: 0 0 24px color-mix(in oklab, currentColor 45%, transparent);
+  }
+
+  /* Stat tiles: dials sunk into the panel */
+  [data-theme='cars'] .stat-tile {
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.8),
+      0 0 0 1px var(--color-zinc-800),
+      0 1px 0 1px rgb(255 255 255 / 0.05);
+  }
+  [data-theme='cars'] .stat-tile > :first-child {
+    font-style: italic;
+  }
+
+  /* Timer: a rev-counter strip, a glossy bar cut into segments, sitting in a sunken slot */
+  [data-theme='cars'] .timer-track {
+    background-color: var(--color-zinc-950);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.9);
+  }
+  [data-theme='cars'] .timer-fill {
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 5px, rgb(0 0 0 / 0.35) 5px 6px),
+      linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.05) 50%, rgb(0 0 0 / 0.2) 100%);
+  }
+
+  /* Guess pips: empty slots sunk into the bar, used ones lit like the guess list's tiles */
+  [data-theme='cars'] .pip {
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8), 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  [data-theme='cars'] .pip-lit {
+    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.4) 0%, rgb(255 255 255 / 0.08) 50%, rgb(0 0 0 / 0.15) 51%, rgb(0 0 0 / 0.05) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 2px rgb(0 0 0 / 0.6);
+  }
+  [data-theme='cars'] .points-readout {
+    font-style: italic;
+    font-weight: 900;
   }
 }

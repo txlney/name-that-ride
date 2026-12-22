@@ -3,7 +3,7 @@ function TimerBar({ remaining }) {
 
     return (
         <div
-            className="h-1.5 w-full bg-zinc-900"
+            className="timer-track h-1.5 w-full bg-zinc-900"
             role="progressbar"
             aria-label="Time remaining"
             aria-valuenow={Math.round(percent)}
@@ -11,7 +11,7 @@ function TimerBar({ remaining }) {
             aria-valuemax={100}
         >
             <div
-                className={`h-full transition-[width] duration-100 ease-linear ${percent < 20 ? 'bg-red-500' : 'bg-emerald-500'}`}
+                className={`timer-fill h-full transition-[width] duration-100 ease-linear ${percent < 20 ? 'bg-red-500' : 'bg-emerald-500'}`}
                 style={{ width: `${percent}%` }}
             />
         </div>

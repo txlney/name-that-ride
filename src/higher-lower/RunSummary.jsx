@@ -1,6 +1,7 @@
 import { IoRefresh, IoStatsChart } from 'react-icons/io5'
 import Countdown from '../components/Countdown'
 import ShareButton from '../components/ShareButton'
+import Shine from '../components/Shine'
 import { DAILY_LENGTH } from './chain'
 import { shareText } from './share'
 import { correctCount } from './stats'
@@ -33,17 +34,19 @@ function RunSummary({ run, pool, onShowStats, onPlayAgain, onNewDay }) {
                 )}
             </div>
             <div className="flex shrink-0 gap-2">
-                <button onClick={onShowStats} aria-label="Statistics" className="cursor-pointer rounded-lg bg-zinc-800 px-3 py-2 text-white transition hover:bg-zinc-700">
-                    <IoStatsChart size={17} />
+                <button onClick={onShowStats} aria-label="Statistics" className="group relative cursor-pointer overflow-hidden rounded-lg btn-secondary px-3 py-2 transition duration-200 hover:scale-105">
+                    <Shine />
+                    <IoStatsChart size={17} className="relative" />
                 </button>
-                <ShareButton text={shareText(run, pool)} className="bg-zinc-800 px-4 py-2 text-white hover:bg-zinc-700" />
+                <ShareButton text={shareText(run, pool)} className="btn-secondary px-4 py-2 hover:scale-105" />
                 {!daily && (
                     <button
                         onClick={onPlayAgain}
                         autoFocus
-                        className="flex cursor-pointer items-center gap-2 rounded-lg bg-blue-400 px-4 py-2 font-semibold text-blue-950 transition hover:bg-blue-300"
+                        className="group relative cursor-pointer overflow-hidden rounded-lg btn-primary px-4 py-2 font-semibold transition duration-200 hover:scale-105"
                     >
-                        <IoRefresh size={18} /> Play again
+                        <Shine />
+                        <span className="relative flex items-center gap-2"><IoRefresh size={18} /> Play again</span>
                     </button>
                 )}
             </div>

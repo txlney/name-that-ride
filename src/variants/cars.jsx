@@ -23,6 +23,8 @@ const carsVariant = {
     id: 'cars',
     // Kept from before there were other games, so existing players keep their stats
     storagePrefix: 'ntr',
+    // Button finishes and other styling, see the themes in src/index.css
+    theme: 'cars',
     title: getGame('cars').title,
 
     items: cars,

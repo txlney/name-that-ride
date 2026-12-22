@@ -53,7 +53,7 @@ function StatsModal({ stats, today, initialMode, highlight, onClose }) {
                             <span className="w-3 text-zinc-500 tabular-nums">{i + 1}</span>
                             <div className="flex-1">
                                 <div
-                                    className={`min-w-7 rounded px-2 py-0.5 text-right font-semibold tabular-nums transition-[width] ${lit ? 'bg-emerald-500 text-emerald-950' : 'bg-zinc-800'}`}
+                                    className={`min-w-7 rounded-sm px-2 py-0.5 text-right font-semibold tabular-nums transition-[width] ${lit ? 'bg-emerald-500 text-emerald-950' : 'bg-zinc-800'}`}
                                     style={{ width: `${(count / maxBar) * 100}%` }}
                                 >
                                     {count}

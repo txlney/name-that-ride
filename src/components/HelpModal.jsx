@@ -3,7 +3,7 @@ import { useVariant } from '../game/variant'
 import Modal from './Modal'
 
 function Pip({ className }) {
-    return <span className={`inline-block h-2.5 w-6 rounded-full align-middle ${className}`} />
+    return <span className={`inline-block h-2.5 w-6 rounded-sm align-middle ${className}`} />
 }
 
 function HelpModal({ onClose }) {
@@ -48,10 +48,10 @@ function HelpModal({ onClose }) {
                 </div>
 
                 <p className="text-zinc-500">
-                    Tip: press <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">Space</kbd> to start and pause.
-                    In the search, use <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">↑</kbd>{' '}
-                    <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">↓</kbd> and{' '}
-                    <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">Enter</kbd>.
+                    Tip: press <kbd className="rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">Space</kbd> to start and pause.
+                    In the search, use <kbd className="rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">↑</kbd>{' '}
+                    <kbd className="rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">↓</kbd> and{' '}
+                    <kbd className="rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200">Enter</kbd>.
                 </p>
             </div>
         </Modal>

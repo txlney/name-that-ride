@@ -64,11 +64,11 @@ function GameMenu({ gameId }) {
                 aria-label={`${current.title.lead} ${current.title.accent}, switch game`}
                 className="group -ml-2 flex cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 transition hover:bg-zinc-900 aria-expanded:bg-zinc-900"
             >
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-blue-300 to-blue-500 text-blue-950 shadow-lg shadow-blue-500/20">
+                <span className="logo-tile grid h-9 w-9 place-items-center rounded-xl">
                     <current.Icon size={20} />
                 </span>
-                <h1 className="text-lg font-extrabold tracking-tight sm:text-xl">
-                    {current.title.lead} <span className="text-blue-400">{current.title.accent}</span>
+                <h1 className="game-title text-lg font-extrabold tracking-tight sm:text-xl">
+                    {current.title.lead} <span className="text-accent-400">{current.title.accent}</span>
                 </h1>
                 <IoChevronDown
                     size={16}
@@ -96,13 +96,13 @@ function GameMenu({ gameId }) {
                                 aria-current={isCurrent ? 'page' : undefined}
                                 // Already here, so just close instead of reloading the page
                                 onClick={isCurrent ? e => { e.preventDefault(); close() } : undefined}
-                                className={`flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none transition hover:bg-zinc-800 focus-visible:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
+                                className={`flex items-center gap-3 rounded-xl px-2.5 py-2 outline-none transition hover:bg-zinc-800 focus-visible:bg-zinc-800 focus-visible:ring-2 focus-visible:ring-accent-400/60 ${
                                     isCurrent ? 'bg-zinc-800/60' : ''
                                 }`}
                             >
                                 <span
                                     className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${
-                                        isCurrent ? 'bg-gradient-to-br from-blue-300 to-blue-500 text-blue-950' : 'bg-zinc-800 text-zinc-300'
+                                        isCurrent ? 'logo-tile' : 'bg-zinc-800 text-zinc-300'
                                     }`}
                                 >
                                     <game.Icon size={19} />
@@ -111,14 +111,14 @@ function GameMenu({ gameId }) {
                                     <span className="flex items-center gap-2 text-sm font-semibold text-white">
                                         {game.title.lead} {game.title.accent}
                                         {game.badge && (
-                                            <span className="rounded-full bg-amber-400/15 px-1.5 py-px text-[10px] font-semibold tracking-wide text-amber-300 uppercase">
+                                            <span className="rounded-sm bg-amber-400/15 px-1.5 py-px text-[10px] font-semibold tracking-wide text-amber-300 uppercase">
                                                 {game.badge}
                                             </span>
                                         )}
                                     </span>
                                     <span className="block text-xs text-zinc-400">{game.blurb}</span>
                                 </span>
-                                {isCurrent && <IoCheckmark size={18} className="shrink-0 text-blue-400" aria-hidden />}
+                                {isCurrent && <IoCheckmark size={18} className="shrink-0 text-accent-400" aria-hidden />}
                             </a>
                         )
                     })}

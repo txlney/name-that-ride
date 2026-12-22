@@ -1,7 +1,7 @@
 import Modal from '../components/Modal'
 import { DAILY_LENGTH } from './chain'
 
-const kbd = 'rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200'
+const kbd = 'rounded-sm bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-200'
 
 function HelpModal({ onClose }) {
     return (
